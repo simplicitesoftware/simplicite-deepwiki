@@ -102,7 +102,10 @@ on the public reverse proxy or load balancer, and the traffic between the nodes 
 If the API endpoint is not used, it **should** be disabled by setting the private system parameter `USE_API` to `no`.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
-configuration or by a reverse proxy-level filtering).
+configuration or, better, by a reverse proxy-level filtering).
+
+If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
+the API login **should** be disabled by setting the private system parameter `APi_LOGIN_MODE` to `no`.
 
 At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
 
@@ -116,24 +119,20 @@ The I/O endpoint is dedicated for batch import/exports, including business modul
 only be accessed from legitimate origins for these types of processes.
 
 When the I/O endpoint is not used, it **may** be disabled by setting the private system parameter `USE_IO` to `no`.
-This change **must** be reversible because this endpoint may be needed for "rescue" system patching.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker configuration
-or by a reverse proxy-level filtering).
+or, better, by a reverse proxy-level filtering).
 
 At minimum, the I/O tester page **should** be disabled by setting the private system parameter `USE_IO_TESTER` to `no`.
 
 For more information default on I/O authentication mechanisms, see [this document](/docs/integration/webservices/io-commandline).
 
-:::note[Note]
+:::note[Notes]
 
-For backward compatibility reasons (and for particular cases) the I/O and Git endpoints **also** use the legacy authentication
-method based on private system parameters named `EAI *` or, as of version 5, the `io.password` JVM argument or the `IO_PASSWORD` environment variable
+As of version 5 the `io.password` JVM argument or the `IO_PASSWORD` environment variable can also be used to authenticate calls to this endpoint
 which can contain either a plain text password (not recommended) or a non-salted hashed password using the configured hashing algorithm.
 
-If there is no good reason to keep it all the time, this authentication method **should** be inhibited (at least when not needed)
-by removing the corresponding system parameters, JVM argument or environment variable. Note that, as of minor version 5.1, it is not possible
-to use the user's password if it is requested to be changed.
+If there is no good reason to keep it all the time, this authentication method **should** be inhibited by removing the JVM argument or environment variable.
 
 :::
 
@@ -158,7 +157,7 @@ It is a variant of the corresponding module import/export features available on 
 If the Git endpoint is not used, it **should** be disabled by setting the private system parameter `USE_GIT` to `no`.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered
-(e.g. by using the "whitelist" Docker configuration or by a reverse proxy-level filtering)
+(e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
 
 ### Health-check
 
@@ -172,7 +171,7 @@ This is relevant to disable it completely if, for instance, the JMX services of 
 are used for platform monitoring.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
-configuration or by a reverse proxy-level filtering).
+configuration or, better, by a reverse proxy-level filtering).
 
 As of version 6, a platform hook allows you to customize the health check in order to adapt it to your requirement.
 
@@ -188,7 +187,7 @@ This page/service can also be disabled by setting the `USE_MAVEN` system paramet
 This is relevant on production instances where this development-oriented feature is useless.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered
-(e.g. by using the "whitelist" Docker configuration or by a reverse proxy-level filtering)
+(e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
 
 :::info[Note]
 

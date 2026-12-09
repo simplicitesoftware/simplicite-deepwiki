@@ -36,10 +36,7 @@ to with the `<credentials>` placeholder in the rest of this document. Those cred
   - the user must not have a `FORCE_CHANGE_PASSWORD` flag (as it is the case for designer on a fresh install)
 - a dedicated I/O password
   - `-u designer:<password>` (works only for the **designer** user)
-  - passed as
-    - a JVM argument `io.password`
-    - an environment variable `IO_PASSWORD`
-    - [legacy/unsafe] a system parameter `EAI <login>`
+  - passed as a JVM argument `io.password` or an environment variable `IO_PASSWORD`
   - either in plain text, or hashed with the algorithm specified in `HASH_PASSWORD`
 - API access
   - `-H "X-Simplicite-Authorization: Bearer $TOKEN"`, cf [API auth](/docs/integration/webservices/services-auth) first
@@ -152,6 +149,8 @@ The standard formats are described [in this document](/docs/integration/webservi
 Others
 ------
 
+The following services are only available to the users having a responsibility on the `ADMIN` and/or `OPERATION` groups:
+
 ### Clear cache
 
 To flush server-side cache, the command is:
@@ -191,7 +190,17 @@ To force indexation to be (re)built, the command is:
 curl <credentials> --form service=buildindex <I/O URL>
 ```
 
+### Logs
+
+To retrieve the server logs, the command is:
+
+```text
+curl <credentials> --form service=logs <I/O URL>
+```
+
 ### Unit tests
+
+These unit tests service is only available to the users having a responsibility on the `ADMIN` group.
 
 To run all tests from a **test shared code**, the command is:
 
@@ -213,6 +222,7 @@ curl <credentials> --form service=unittests --form file=<import spec file> <I/O 
 ```
 
 :::note
+
 Some deprecated unit testing mechanisms can still be run although they **should**
 be refactored as **test shared code**.
 
@@ -235,11 +245,3 @@ curl <credentials> --form service=unittests --form process=<business process nam
 ```
 
 :::
-
-### Logs
-
-To retrieve the server logs, the command is:
-
-```text
-curl <credentials> --form service=logs <I/O URL>
-```

@@ -508,20 +508,6 @@ Docusign private Key to connect API
 Domain relaxing (useful when integrating other applications from same domain with JavaScript interactions),
 setting it to "none" mean no explicit domain relaxing
 
-`EAI designer`
---------------
-
-> **Deprecated** as of version 5 for `designer` credentials, you **should** use
-> the `io.password` JVM argument or the `IO_PASSWORD` environment variable instead.
-
-### Default value
-
-`designer:designer`
-
-### Description
-
-EAI (I/O) user and password. Syntax: - code = `EAI <login>` - value = `<login>:<password>`
-
 `EMAIL_DEFAULT_SENDER`
 ----------------------
 
@@ -1772,17 +1758,6 @@ Optional custom URI mappings, e.g.
 
 yes/no Flag to display the about-box on objects
 
-`USE_API`
----------
-
-### Default value
-
-`yes`
-
-### Description
-
-Use API interface?
-
 `USE_SSE`
 ---------
 
@@ -1797,16 +1772,38 @@ Use Server-Side-Event services?
 - `yes`: allows to push messages from serveur to browser, HTTP Asynchronous GET must be available on server side.
 - `no`: when the infra does not support SSE protocol, it means that the UI will only use polling to refresh some components (badge/counters, usage lock...)
 
+`USE_API`
+---------
+
+### Default value
+
+`yes` up to version 6, `no` as of version 7
+
+### Description
+
+Use the API endpoint?
+
+`API_LOGIN_MODE`
+---------------
+
+### Default value
+
+`yes` up to version 6, `no` as of version 7
+
+### Description
+
+API login mode: `yes`, `or` or `restricted` to webservices only users.
+
 `USE_API_TESTER`
 ----------------
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
-Use API tester page?
+Use the API tester page?
 
 `USE_INDEX_SEARCH_SCANNER`
 --------------------------
@@ -1824,7 +1821,7 @@ Allows the user to scan QRCodes/Barcodes in the index search component
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
@@ -1939,14 +1936,14 @@ Use fulltext indexes for object and document index searches
 
 ### Description
 
-Use GIT endpoint?
+Use the Git interface?
 
 `USE_HEALTH`
 ------------
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
@@ -1968,22 +1965,22 @@ yes/no Flag to activate the HTML editor
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
-Use I/O endpoint?
+Use the I/O endpoint?
 
 `USE_IO_TESTER`
 ---------------
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
-Use I/O tester page?
+Use the I/O tester page?
 
 `USE_LANGS`
 -----------
@@ -2005,7 +2002,7 @@ yes/no flag to allow user to change language on UI (since 6.1.14)
 
 ### Description
 
-Use Maven registry?
+Use the Maven registry?
 
 `USE_OBJECT_PREFS`
 ------------------

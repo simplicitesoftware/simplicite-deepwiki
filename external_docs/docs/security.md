@@ -199,12 +199,26 @@ Consider disabling the inclusion of the `manifest.json` to the pages of the gene
 As a matter of fact, due to the absence of the session ID cookie by some web browsers when downloading this manifest file, the session ID is passed
 in the URL which makes it more visible than as a cookie (e.g; in an access log).
 
-### Raw data service
+### Raw data services
 
-The instance exposes a raw data service typically to retrieve raw-formatted from external Office tools.
+The instance exposes raw data services typically to retrieve raw-formatted from external Office tools.
 
 Although it does not grant additional access compared to other types of API/UI services,
-if it not used it **should** be disabled by setting the `USE_RAW` system parameter to `no`.
+if it not used it **should** be disabled by setting the `USE_RAW_SERVICES` system parameter to `no`.
+As of major version 7 it is disabled by default.
+
+### Legacy SOAP data services
+
+The instance exposes the **legacy** SOAP services.
+
+:::warning
+
+These SOAP services are deprecated as of major version 7.
+
+:::
+
+Although it does not grant additional access compared to other types of API/UI services,
+if it not used it **should** be disabled by setting the `USE_SOAP_SERVICES` system parameter to `no`.
 As of major version 7 it is disabled by default.
 
 ### Recycle bin directory
@@ -213,7 +227,7 @@ The documents attached to business data are not physically deleted but copied to
 This recycle bin is also used to quarantine orphan documents.
 
 If no potential restoration is needed its location **should** be changed using the `RECYCLEBIN_DIR` system parameter
-to a "null" directory (e.g. `/dev/null`) or, as of version 7, simply disabled by using the `none` value.
+to a "null" directory (e.g. `/dev/null`) or, as of version 6, disabled by using the `none` value.
 
 Securing your application's configuration and custom code
 ---------------------------------------------------------
@@ -524,8 +538,11 @@ all working directories are mounted as temporary filesystems volumes.
 This example needs to be adjusted to the particular case (e.g. by using persistent volumes instead of temporary volumes where needed, etc.)
 
 Standard Docker images are rebuilt regularly with an up-to-date system base OS, an up-to-date JVM, an up-to-date
-Tomcat server and the latest platform revision. Deployed containers **must** be updated using the latest Docker
-images on a regular basis.
+Tomcat server and the latest platform revision.
+
+All Tomcat files and directories including the webapp are read only, except the work directories that are writeable to the user running Tomcat.
+
+Deployed containers **must** be updated using the latest Docker images on a regular basis.
 
 And of course, system upgrades **must** also be applied on the host machine on a similar regular basis.
 

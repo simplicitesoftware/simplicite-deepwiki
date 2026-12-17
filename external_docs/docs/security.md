@@ -105,7 +105,8 @@ If it is only used from a limited set of origins, access to this endpoint **shou
 configuration or, better, by a reverse proxy-level filtering).
 
 If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
-the API login **should** be disabled by setting the private system parameter `APi_LOGIN_MODE` to `no`.
+the API login **should** be disabled by setting the private system parameter `API_LOGIN_MODE` to `no`.
+ANd if the API endpoint is supposed to be used only by users having the status "webservices only" the `API_LOGIN_MODE` should be set to `restricted`.
 
 At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
 
@@ -490,6 +491,42 @@ this might only be done, when needed and **very temporarily** for **very occasio
 
 The same logic applies to the `LOG_SQL_SYSTEM` and `LOG_SQL_USER` system parameters which traces all SQL requests in the logs
 (note that apart from obvious security reasons, these SQL-level traces are highly resources consuming and thus also have a very negative impact on performances).
+
+#### Custom code linting and static analysis
+
+It is highly recommended to apply code quality checks on the module's custom code
+
+1. code linting:
+
+   - Checkstyle for Java using Maven,
+   - ESLInt for Javascript using node.js
+   - Stylelint for LESS/CSS using node.js
+
+2. static code analysis using a dedicated solution like SonarQube.
+
+It can be pre-configured in the module's settings, e.g.
+
+```json
+{
+  "maven": {
+      "eslint": true,
+      "stylelint": true,
+      "checkstyle": true,
+      "repositoryUrl": "public"
+  },
+  "sonar": {
+      "host.url": "<my Sonar server, e.g. https://sonarcloud.io>"
+  }
+  (...)
+}
+```
+
+And executed on a Git clone (or ZIP/tar.gz export) of the module (Maven and node must be installed):
+
+- Checkstyle linting: `mvn checkstyle:check`
+- ESLint linting: `npm run eslint`
+- Stylelint linting: `npm run stylelint`
+- Sonar static code analysis: `mvn sonar:sonar` (Note: Sonar credentials must be set as environment variables, e.g. as `SONAR_TOKEN` for SonarCloud)
 
 Securing your infrastructure
 ----------------------------
